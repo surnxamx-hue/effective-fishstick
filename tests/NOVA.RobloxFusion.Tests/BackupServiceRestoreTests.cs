@@ -367,9 +367,12 @@ namespace NOVA.RobloxFusion.Tests
                 _service.RestoreBackupCoreAsync(zip, destRoot));
             Assert.Contains("duplicate", ex.Message, StringComparison.OrdinalIgnoreCase);
 
-            // Original preserved; no archive content applied
+            // Original preserved; no archive content applied.
+            // Note: on Windows File.Exists("PROFILES.JSON") == File.Exists("profiles.json")
+            // because the filesystem is case-insensitive — do not assert absence of the
+            // alternate-case path; content + single-file count is the correct check.
             Assert.Equal("ORIGINAL", await File.ReadAllTextAsync(preexisting));
-            Assert.False(File.Exists(Path.Combine(destRoot, "PROFILES.JSON")));
+            Assert.Single(Directory.GetFiles(destRoot));
             Assert.Empty(Directory.GetFiles(outside, "*", SearchOption.AllDirectories));
         }
 
@@ -488,7 +491,7 @@ namespace NOVA.RobloxFusion.Tests
                 // Create directory symlink: link-root -> outside-target
                 Directory.CreateSymbolicLink(linkPath, outside);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // Permission or platform limitation
                 Assert.True(true); // record skip path via exception type message for humans
