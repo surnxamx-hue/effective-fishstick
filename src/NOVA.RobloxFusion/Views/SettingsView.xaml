@@ -1,0 +1,34 @@
+<UserControl x:Class="NOVA.RobloxFusion.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="600">
+            <Border Style="{StaticResource NovaCard}">
+                <StackPanel>
+                    <TextBlock Text="Application Settings" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                    <CheckBox Content="Minimize to Tray" IsChecked="{Binding Settings.MinimizeToTray}" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                    <CheckBox Content="Close to Tray" IsChecked="{Binding Settings.CloseToTray}" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                    <CheckBox Content="Confirm before Launch" IsChecked="{Binding Settings.ConfirmBeforeLaunch}" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                    <CheckBox Content="Auto Backup" IsChecked="{Binding Settings.AutoBackup}" Foreground="{StaticResource TextBrush}" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="Refresh Interval (sec):" VerticalAlignment="Center" Width="160" Foreground="{StaticResource MutedBrush}"/>
+                        <TextBox Text="{Binding Settings.RefreshIntervalSeconds}" Style="{StaticResource NovaTextBox}" Width="80"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource NovaCard}">
+                <StackPanel>
+                    <TextBlock Text="Roblox Detection" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <TextBlock Foreground="{StaticResource MutedBrush}" FontSize="12">
+                        <Run Text="Detected Path: "/><Run Text="{Binding DetectedRobloxPath}" Foreground="{StaticResource TextBrush}"/>
+                    </TextBlock>
+                    <Button Content="Detect Roblox" Style="{StaticResource NovaButtonSecondary}" Command="{Binding DetectRobloxCommand}"
+                            HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Button Content="Save Settings" Style="{StaticResource NovaButton}" Command="{Binding SaveCommand}" HorizontalAlignment="Left"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
