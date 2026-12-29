@@ -1,0 +1,32 @@
+<UserControl x:Class="NOVA.RobloxFusion.Views.BackupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="Full Backup" Style="{StaticResource NovaButton}" Command="{Binding CreateFullBackupCommand}" Margin="0,0,8,0"/>
+            <Button Content="Profiles Backup" Style="{StaticResource NovaButtonSecondary}" Command="{Binding CreateProfilesBackupCommand}" Margin="0,0,8,0"/>
+            <Button Content="Restore Selected" Style="{StaticResource NovaButtonSecondary}" Command="{Binding RestoreSelectedCommand}" Margin="0,0,8,0"/>
+            <Button Content="Export JSON" Style="{StaticResource NovaButtonSecondary}" Command="{Binding ExportJsonCommand}" Margin="0,0,8,0"/>
+            <Button Content="Refresh" Style="{StaticResource NovaButtonSecondary}" Command="{Binding LoadCommand}"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" Text="Backup files are stored in %LOCALAPPDATA%\NOVA\RobloxFusion\Backups"
+                   Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,0,12"/>
+
+        <ListBox Grid.Row="2" ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup}"
+                 Background="{StaticResource PanelBrush}" Foreground="{StaticResource TextBrush}"
+                 BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" Padding="8" FontFamily="Consolas" FontSize="12"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>
