@@ -51,3 +51,20 @@ jobs:
           name: NOVA-Windows-Test-Results
           path: artifacts/test-results/*.trx
           if-no-files-found: warn
+
+      - name: Publish EXE
+        run: >
+          dotnet publish src/NOVA.RobloxFusion/NOVA.RobloxFusion.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish/win-x64
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-RobloxFusion-win-x64
+          path: publish/win-x64/
+          if-no-files-found: error
