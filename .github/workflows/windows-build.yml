@@ -1,0 +1,53 @@
+name: NOVA Roblox Fusion Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Environment Information
+        shell: pwsh
+        run: |
+          dotnet --info
+          dotnet --list-sdks
+          dotnet --list-runtimes
+
+      - name: Restore
+        run: dotnet restore NOVA.RobloxFusion.sln
+
+      - name: Build Release
+        run: dotnet build NOVA.RobloxFusion.sln -c Release --no-restore
+
+      - name: Execute Unit Tests
+        run: >
+          dotnet test NOVA.RobloxFusion.sln
+          -c Release
+          --no-build
+          --logger "trx;LogFileName=nova-tests.trx"
+          --results-directory artifacts/test-results
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-Windows-Test-Results
+          path: artifacts/test-results/*.trx
+          if-no-files-found: warn
