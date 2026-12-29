@@ -81,6 +81,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <!-- Header -->
@@ -91,6 +92,11 @@
 
             <!-- Content -->
             <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" Margin="20"/>
+
+            <!-- Notifications -->
+            <Border Grid.Row="2" Background="{StaticResource PanelBrush}" Padding="24,10">
+                <TextBlock Text="{Binding ToastText}" TextWrapping="Wrap" MinHeight="18"/>
+            </Border>
         </Grid>
     </Grid>
 </Window>

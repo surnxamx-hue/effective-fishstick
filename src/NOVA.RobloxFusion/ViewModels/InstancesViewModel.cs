@@ -25,7 +25,9 @@ namespace NOVA.RobloxFusion.ViewModels
             _processMonitor = processMonitor;
             _robloxService = robloxService;
             _toast = toast;
-            _processMonitor.ProcessesUpdated += async (_, _) => await RefreshAsync();
+            // Raised on a background thread; the bound collection must be changed on the UI thread.
+            _processMonitor.ProcessesUpdated += (_, _) =>
+                Application.Current?.Dispatcher.InvokeAsync(async () => await RefreshAsync());
         }
 
         [RelayCommand]
@@ -35,8 +37,10 @@ namespace NOVA.RobloxFusion.ViewModels
             try
             {
                 var list = await _processMonitor.GetRobloxProcessesAsync();
+                var selectedId = SelectedProcess?.ProcessId;
                 Processes.Clear();
                 foreach (var p in list) Processes.Add(p);
+                SelectedProcess = System.Linq.Enumerable.FirstOrDefault(Processes, p => p.ProcessId == selectedId);
             }
             catch (Exception ex) { _toast.Error(ex.Message); }
             finally { IsBusy = false; }
@@ -45,11 +49,12 @@ namespace NOVA.RobloxFusion.ViewModels
         [RelayCommand]
         private async Task KillSelectedAsync()
         {
-            if (SelectedProcess == null) return;
-            if (MessageBox.Show($"Terminate process {SelectedProcess.ProcessName} (PID {SelectedProcess.ProcessId})?",
+            var target = SelectedProcess; // auto-refresh can change the selection while the dialog is open
+            if (target == null) return;
+            if (MessageBox.Show($"Terminate process {target.ProcessName} (PID {target.ProcessId})?",
                     "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
                 return;
-            var ok = await _processMonitor.KillProcessAsync(SelectedProcess.ProcessId);
+            var ok = await _processMonitor.KillProcessAsync(target.ProcessId);
             if (ok) { _toast.Success("Process terminated."); await RefreshAsync(); }
             else _toast.Error("Failed to terminate process. You may need elevated permissions.");
         }

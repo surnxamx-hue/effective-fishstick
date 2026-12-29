@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NOVA.RobloxFusion.Models;
@@ -18,6 +19,7 @@ namespace NOVA.RobloxFusion.ViewModels
         private readonly IProcessMonitorService _processMonitor;
         private readonly ISystemInfoService _systemInfoService;
         private readonly IToastService _toast;
+        private readonly ISettingsRepository _settingsRepo;
         private readonly IBackupService _backupService;
 
         [ObservableProperty] private int _totalProfiles;
@@ -42,7 +44,8 @@ namespace NOVA.RobloxFusion.ViewModels
             IProcessMonitorService processMonitor,
             ISystemInfoService systemInfoService,
             IToastService toast,
-            IBackupService backupService)
+            IBackupService backupService,
+            ISettingsRepository settingsRepo)
         {
             _profileRepo = profileRepo;
             _historyRepo = historyRepo;
@@ -51,6 +54,7 @@ namespace NOVA.RobloxFusion.ViewModels
             _systemInfoService = systemInfoService;
             _toast = toast;
             _backupService = backupService;
+            _settingsRepo = settingsRepo;
         }
 
         [RelayCommand]
@@ -99,6 +103,11 @@ namespace NOVA.RobloxFusion.ViewModels
         private async Task QuickLaunchAsync(AccountProfile? profile)
         {
             if (profile == null) return;
+            var settings = await _settingsRepo.LoadAsync();
+            if (settings.ConfirmBeforeLaunch && MessageBox.Show(
+                $"Launch Roblox for profile '{profile.DisplayName}'?",
+                "Confirm Launch", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
             var result = await _robloxService.LaunchAsync(profile);
             if (result.Success)
             {

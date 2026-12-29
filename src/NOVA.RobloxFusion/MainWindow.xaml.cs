@@ -1,5 +1,6 @@
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
+using NOVA.RobloxFusion.Repositories;
 using NOVA.RobloxFusion.Services;
 using NOVA.RobloxFusion.ViewModels;
 
@@ -19,7 +20,8 @@ namespace NOVA.RobloxFusion
             {
                 await vm.DashboardVm.RefreshAsync();
                 var monitor = App.Services.GetService<IProcessMonitorService>();
-                monitor?.StartMonitoring(5);
+                var settings = await App.Services.GetRequiredService<ISettingsRepository>().LoadAsync();
+                monitor?.StartMonitoring(settings.RefreshIntervalSeconds);
             }
         }
     }

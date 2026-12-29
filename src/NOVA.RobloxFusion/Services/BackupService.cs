@@ -23,7 +23,7 @@ namespace NOVA.RobloxFusion.Services
         public async Task<string> CreateFullBackupAsync()
         {
             AppPaths.EnsureDirectories();
-            var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
             var zipPath = Path.Combine(AppPaths.BackupFolder, $"NOVA_FullBackup_{timestamp}.zip");
 
             await Task.Run(() =>
@@ -41,7 +41,7 @@ namespace NOVA.RobloxFusion.Services
         public async Task<string> CreateProfilesBackupAsync()
         {
             AppPaths.EnsureDirectories();
-            var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
             var zipPath = Path.Combine(AppPaths.BackupFolder, $"NOVA_Profiles_{timestamp}.zip");
 
             await Task.Run(() =>

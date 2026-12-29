@@ -80,7 +80,10 @@ namespace NOVA.RobloxFusion.ViewModels
             {
                 IsBusy = true;
                 await _backupService.RestoreBackupAsync(SelectedBackup);
-                _toast.Success("Backup restored. Restart the application for best results.");
+                // Repositories still cache the old data and would overwrite the restored files.
+                MessageBox.Show("Backup restored. The application will now close; please open it again.",
+                    "Restore Complete", MessageBoxButton.OK, MessageBoxImage.Information);
+                Application.Current.Shutdown();
             }
             catch (Exception ex) { _toast.Error(ex.Message); }
             finally { IsBusy = false; }

@@ -1,5 +1,7 @@
 using System;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NOVA.RobloxFusion.Services;
@@ -13,6 +15,9 @@ namespace NOVA.RobloxFusion.ViewModels
         [ObservableProperty] private ViewModelBase? _currentViewModel;
         [ObservableProperty] private string _currentPageTitle = "Dashboard";
         [ObservableProperty] private int _selectedNavIndex;
+        [ObservableProperty] private string _toastText = string.Empty;
+
+        private readonly DispatcherTimer _toastTimer = new() { Interval = TimeSpan.FromSeconds(6) };
 
         public DashboardViewModel DashboardVm { get; }
         public AccountsViewModel AccountsVm { get; }
@@ -44,6 +49,19 @@ namespace NOVA.RobloxFusion.ViewModels
             AboutVm = aboutVm;
             _toastService = toastService;
             CurrentViewModel = DashboardVm;
+
+            _toastTimer.Tick += (_, _) => { _toastTimer.Stop(); ToastText = string.Empty; };
+            _toastService.ToastRequested += OnToastRequested;
+        }
+
+        private void OnToastRequested(object? sender, ToastMessage toast)
+        {
+            Application.Current?.Dispatcher.InvokeAsync(() =>
+            {
+                ToastText = $"{toast.Title}: {toast.Message}";
+                _toastTimer.Stop();
+                _toastTimer.Start();
+            });
         }
 
         [RelayCommand]

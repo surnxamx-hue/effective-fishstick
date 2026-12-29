@@ -19,6 +19,7 @@ namespace NOVA.RobloxFusion.ViewModels
         private readonly IHistoryRepository _historyRepo;
         private readonly IRobloxService _robloxService;
         private readonly IToastService _toast;
+        private readonly ISettingsRepository _settingsRepo;
 
         [ObservableProperty] private string _searchQuery = string.Empty;
         [ObservableProperty] private string _selectedFilter = "All";
@@ -35,13 +36,15 @@ namespace NOVA.RobloxFusion.ViewModels
             IGroupRepository groupRepo,
             IHistoryRepository historyRepo,
             IRobloxService robloxService,
-            IToastService toast)
+            IToastService toast,
+            ISettingsRepository settingsRepo)
         {
             _profileRepo = profileRepo;
             _groupRepo = groupRepo;
             _historyRepo = historyRepo;
             _robloxService = robloxService;
             _toast = toast;
+            _settingsRepo = settingsRepo;
         }
 
         [RelayCommand]
@@ -180,7 +183,8 @@ namespace NOVA.RobloxFusion.ViewModels
         private async Task LaunchAsync(AccountProfile? profile)
         {
             if (profile == null) return;
-            if (MessageBox.Show(
+            var settings = await _settingsRepo.LoadAsync();
+            if (settings.ConfirmBeforeLaunch && MessageBox.Show(
                 $"Launch Roblox for profile '{profile.DisplayName}'?\n\nYou will need to log in manually with the desired account.",
                 "Confirm Launch", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                 return;

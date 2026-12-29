@@ -13,15 +13,18 @@ namespace NOVA.RobloxFusion.ViewModels
         private readonly ISettingsRepository _settingsRepo;
         private readonly IRobloxService _robloxService;
         private readonly IToastService _toast;
+        private readonly IProcessMonitorService _processMonitor;
 
         [ObservableProperty] private AppSettings _settings = new();
         [ObservableProperty] private string _detectedRobloxPath = "Not detected";
 
-        public SettingsViewModel(ISettingsRepository settingsRepo, IRobloxService robloxService, IToastService toast)
+        public SettingsViewModel(ISettingsRepository settingsRepo, IRobloxService robloxService, IToastService toast,
+            IProcessMonitorService processMonitor)
         {
             _settingsRepo = settingsRepo;
             _robloxService = robloxService;
             _toast = toast;
+            _processMonitor = processMonitor;
         }
 
         [RelayCommand]
@@ -46,6 +49,7 @@ namespace NOVA.RobloxFusion.ViewModels
             try
             {
                 await _settingsRepo.SaveAsync(Settings);
+                _processMonitor.StartMonitoring(Settings.RefreshIntervalSeconds);
                 _toast.Success("Settings saved.");
             }
             catch (Exception ex) { _toast.Error(ex.Message); }
