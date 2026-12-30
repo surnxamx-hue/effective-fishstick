@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using NOVA.RobloxFusion.Helpers;
 using NOVA.RobloxFusion.Models;
 using NOVA.RobloxFusion.Repositories;
 using NOVA.RobloxFusion.Services;
@@ -80,6 +81,7 @@ namespace NOVA.RobloxFusion.ViewModels
 
                 await _settingsRepo.SaveAsync(Settings);
                 _processMonitor.StartMonitoring(Settings.RefreshIntervalSeconds);
+                UiScaleHelper.ApplyToAllOpenWindows(Settings.UiScale);
                 _toast.Success("Settings saved.");
             }
             catch (Exception ex)
