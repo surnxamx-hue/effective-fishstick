@@ -1,5 +1,6 @@
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
+using NOVA.RobloxFusion.Helpers;
 using NOVA.RobloxFusion.Repositories;
 using NOVA.RobloxFusion.Services;
 using NOVA.RobloxFusion.ViewModels;
@@ -16,12 +17,29 @@ namespace NOVA.RobloxFusion
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
-            if (DataContext is MainViewModel vm)
+            try
             {
-                await vm.DashboardVm.RefreshAsync();
-                var monitor = App.Services.GetService<IProcessMonitorService>();
-                var settings = await App.Services.GetRequiredService<ISettingsRepository>().LoadAsync();
-                monitor?.StartMonitoring(settings.RefreshIntervalSeconds);
+                var settingsRepo = App.Services.GetService<ISettingsRepository>();
+                if (settingsRepo is not null)
+                {
+                    var settings = await settingsRepo.LoadAsync();
+                    UiScaleHelper.ApplyTo(this, settings.UiScale);
+                    var monitor = App.Services.GetService<IProcessMonitorService>();
+                    monitor?.StartMonitoring(settings.RefreshIntervalSeconds > 0
+                        ? settings.RefreshIntervalSeconds
+                        : 5);
+                }
+                else
+                {
+                    App.Services.GetService<IProcessMonitorService>()?.StartMonitoring(5);
+                }
+
+                if (DataContext is MainViewModel vm)
+                    await vm.DashboardVm.RefreshAsync();
+            }
+            catch
+            {
+                // best-effort startup
             }
         }
     }
