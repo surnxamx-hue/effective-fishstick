@@ -19,6 +19,7 @@ namespace NOVA.RobloxFusion.Models
         private string _loggingLevel = "Info";
         private string? _robloxInstallPath;
         private bool _confirmBeforeLaunch = true;
+        private bool _checkForUpdates = true;
         private int _maxHistoryEntries = 200;
 
         // Graphics (stored preference only; does not inject into Roblox client)
@@ -44,6 +45,7 @@ namespace NOVA.RobloxFusion.Models
         public string LoggingLevel { get => _loggingLevel; set { _loggingLevel = value; OnPropertyChanged(); } }
         public string? RobloxInstallPath { get => _robloxInstallPath; set { _robloxInstallPath = value; OnPropertyChanged(); } }
         public bool ConfirmBeforeLaunch { get => _confirmBeforeLaunch; set { _confirmBeforeLaunch = value; OnPropertyChanged(); } }
+        public bool CheckForUpdates { get => _checkForUpdates; set { _checkForUpdates = value; OnPropertyChanged(); } }
         public int MaxHistoryEntries { get => _maxHistoryEntries; set { _maxHistoryEntries = value; OnPropertyChanged(); } }
 
         public int GraphicsQuality
@@ -67,7 +69,7 @@ namespace NOVA.RobloxFusion.Models
             get => _uiScale;
             set
             {
-                var v = value < 0.75 ? 0.75 : (value > 1.5 ? 1.5 : value);
+                var v = value < 0.75 ? 0.75 : (value > 2.0 ? 2.0 : value);
                 if (Math.Abs(_uiScale - v) < 0.001) return;
                 _uiScale = v;
                 OnPropertyChanged();
