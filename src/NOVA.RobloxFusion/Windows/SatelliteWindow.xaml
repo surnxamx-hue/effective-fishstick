@@ -6,23 +6,30 @@
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBrush}"
         Foreground="{StaticResource TextBrush}">
-    <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Background="{StaticResource BgBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="{StaticResource PanelBrush}" Padding="20,14" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
-            <DockPanel>
-                <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
-                           FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <TextBlock DockPanel.Dock="Right" Text="Detached window · shared state"
-                           Foreground="{StaticResource MutedBrush}" FontSize="12"
-                           VerticalAlignment="Center" HorizontalAlignment="Right"/>
-            </DockPanel>
-        </Border>
+            <Border Grid.Row="0" Background="#070A12" Padding="18,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="28" Height="28" CornerRadius="6" Background="#0D2A4A" Margin="0,0,10,0">
+                            <TextBlock Text="N" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                                   FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="Detached · shared state"
+                               Foreground="{StaticResource MutedBrush}" FontSize="11"
+                               VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                </DockPanel>
+            </Border>
 
-        <!-- DataTemplates registered in App.xaml resolve the correct View -->
-        <ContentControl Grid.Row="1" Content="{Binding}" Margin="20"/>
-    </Grid>
+            <ContentControl Grid.Row="1" Content="{Binding}" Margin="16"/>
+        </Grid>
+    </Border>
 </Window>
