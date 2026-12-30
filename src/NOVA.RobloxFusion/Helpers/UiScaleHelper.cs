@@ -12,7 +12,7 @@ namespace NOVA.RobloxFusion.Helpers
         public static double Clamp(double scale)
         {
             if (scale < 0.75) return 0.75;
-            if (scale > 1.5) return 1.5;
+            if (scale > 2.0) return 2.0;
             return Math.Round(scale, 2);
         }
 
