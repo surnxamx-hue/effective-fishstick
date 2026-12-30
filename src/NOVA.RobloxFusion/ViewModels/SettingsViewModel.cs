@@ -77,7 +77,7 @@ namespace NOVA.RobloxFusion.ViewModels
                 if (Settings.GraphicsQuality < 1) Settings.GraphicsQuality = 1;
                 if (Settings.GraphicsQuality > 10) Settings.GraphicsQuality = 10;
                 if (Settings.UiScale < 0.75) Settings.UiScale = 0.75;
-                if (Settings.UiScale > 1.5) Settings.UiScale = 1.5;
+                if (Settings.UiScale > 2.0) Settings.UiScale = 2.0;
 
                 await _settingsRepo.SaveAsync(Settings);
                 _processMonitor.StartMonitoring(Settings.RefreshIntervalSeconds);
