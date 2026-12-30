@@ -17,7 +17,6 @@ namespace NOVA.RobloxFusion.Tests
         {
             _testDir = Path.Combine(Path.GetTempPath(), "NOVA_Test_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_testDir);
-            // Redirect paths via environment is not easy; tests focus on model + serialization
         }
 
         [Fact]
@@ -66,6 +65,13 @@ namespace NOVA.RobloxFusion.Tests
             Assert.True(s.MinimizeToTray);
             Assert.Equal(5, s.RefreshIntervalSeconds);
             Assert.True(s.AutoBackup);
+            Assert.Equal(5, s.GraphicsQuality);
+            Assert.Equal("60", s.PreferredFps);
+            Assert.True(s.VsyncEnabled);
+            Assert.Equal("Windowed", s.DisplayMode);
+            Assert.Equal(1.0, s.UiScale);
+            Assert.True(s.EnableAnimations);
+            Assert.Equal("Balanced", s.RenderPriority);
         }
 
         public void Dispose()

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -18,7 +19,25 @@ namespace NOVA.RobloxFusion.ViewModels
         [ObservableProperty] private AppSettings _settings = new();
         [ObservableProperty] private string _detectedRobloxPath = "Not detected";
 
-        public SettingsViewModel(ISettingsRepository settingsRepo, IRobloxService robloxService, IToastService toast,
+        public ObservableCollection<string> FpsOptions { get; } = new()
+        {
+            "30", "60", "120", "Unlimited"
+        };
+
+        public ObservableCollection<string> DisplayModeOptions { get; } = new()
+        {
+            "Windowed", "Fullscreen", "Borderless"
+        };
+
+        public ObservableCollection<string> RenderPriorityOptions { get; } = new()
+        {
+            "Performance", "Balanced", "Quality"
+        };
+
+        public SettingsViewModel(
+            ISettingsRepository settingsRepo,
+            IRobloxService robloxService,
+            IToastService toast,
             IProcessMonitorService processMonitor)
         {
             _settingsRepo = settingsRepo;
@@ -39,8 +58,14 @@ namespace NOVA.RobloxFusion.ViewModels
                 if (!string.IsNullOrEmpty(path))
                     Settings.RobloxInstallPath = path;
             }
-            catch (Exception ex) { _toast.Error(ex.Message); }
-            finally { IsBusy = false; }
+            catch (Exception ex)
+            {
+                _toast.Error(ex.Message);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
 
         [RelayCommand]
@@ -48,11 +73,19 @@ namespace NOVA.RobloxFusion.ViewModels
         {
             try
             {
+                if (Settings.GraphicsQuality < 1) Settings.GraphicsQuality = 1;
+                if (Settings.GraphicsQuality > 10) Settings.GraphicsQuality = 10;
+                if (Settings.UiScale < 0.75) Settings.UiScale = 0.75;
+                if (Settings.UiScale > 1.5) Settings.UiScale = 1.5;
+
                 await _settingsRepo.SaveAsync(Settings);
                 _processMonitor.StartMonitoring(Settings.RefreshIntervalSeconds);
                 _toast.Success("Settings saved.");
             }
-            catch (Exception ex) { _toast.Error(ex.Message); }
+            catch (Exception ex)
+            {
+                _toast.Error(ex.Message);
+            }
         }
 
         [RelayCommand]
