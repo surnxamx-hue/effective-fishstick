@@ -27,6 +27,7 @@ namespace NOVA.RobloxFusion
             services.AddSingleton<IBackupService, BackupService>();
             services.AddSingleton<ISystemInfoService, SystemInfoService>();
             services.AddSingleton<IToastService, ToastService>();
+            services.AddSingleton<IWindowService, WindowService>();
 
             services.AddSingleton<DashboardViewModel>();
             services.AddSingleton<AccountsViewModel>();
@@ -49,6 +50,13 @@ namespace NOVA.RobloxFusion
 
         protected override void OnExit(ExitEventArgs e)
         {
+            try
+            {
+                if (Services.GetService(typeof(IWindowService)) is IWindowService windows)
+                    windows.CloseAllSatellites();
+            }
+            catch { /* best effort */ }
+
             if (Services.GetService(typeof(IProcessMonitorService)) is IProcessMonitorService monitor)
                 monitor.StopMonitoring();
             base.OnExit(e);
