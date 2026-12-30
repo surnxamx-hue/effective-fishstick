@@ -1,5 +1,4 @@
 using System;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -11,9 +10,10 @@ namespace NOVA.RobloxFusion.ViewModels
     public partial class MainViewModel : ViewModelBase
     {
         private readonly IToastService _toastService;
+        private readonly IWindowService _windowService;
 
         [ObservableProperty] private ViewModelBase? _currentViewModel;
-        [ObservableProperty] private string _currentPageTitle = "Dashboard";
+        [ObservableProperty] private string _currentPageTitle = "Home";
         [ObservableProperty] private int _selectedNavIndex;
         [ObservableProperty] private string _toastText = string.Empty;
 
@@ -37,7 +37,8 @@ namespace NOVA.RobloxFusion.ViewModels
             BackupViewModel backupVm,
             SettingsViewModel settingsVm,
             AboutViewModel aboutVm,
-            IToastService toastService)
+            IToastService toastService,
+            IWindowService windowService)
         {
             DashboardVm = dashboardVm;
             AccountsVm = accountsVm;
@@ -48,6 +49,7 @@ namespace NOVA.RobloxFusion.ViewModels
             SettingsVm = settingsVm;
             AboutVm = aboutVm;
             _toastService = toastService;
+            _windowService = windowService;
             CurrentViewModel = DashboardVm;
 
             _toastTimer.Tick += (_, _) => { _toastTimer.Stop(); ToastText = string.Empty; };
@@ -71,13 +73,13 @@ namespace NOVA.RobloxFusion.ViewModels
             {
                 case "Dashboard":
                     CurrentViewModel = DashboardVm;
-                    CurrentPageTitle = "Dashboard";
+                    CurrentPageTitle = "Home";
                     SelectedNavIndex = 0;
                     _ = DashboardVm.RefreshAsync();
                     break;
                 case "Accounts":
                     CurrentViewModel = AccountsVm;
-                    CurrentPageTitle = "Accounts";
+                    CurrentPageTitle = "Profiles";
                     SelectedNavIndex = 1;
                     _ = AccountsVm.LoadAsync();
                     break;
@@ -89,7 +91,7 @@ namespace NOVA.RobloxFusion.ViewModels
                     break;
                 case "Instances":
                     CurrentViewModel = InstancesVm;
-                    CurrentPageTitle = "Instances";
+                    CurrentPageTitle = "Runtime";
                     SelectedNavIndex = 3;
                     _ = InstancesVm.RefreshAsync();
                     break;
@@ -101,13 +103,13 @@ namespace NOVA.RobloxFusion.ViewModels
                     break;
                 case "Backup":
                     CurrentViewModel = BackupVm;
-                    CurrentPageTitle = "Backup & Restore";
+                    CurrentPageTitle = "Vault";
                     SelectedNavIndex = 5;
                     _ = BackupVm.LoadAsync();
                     break;
                 case "Settings":
                     CurrentViewModel = SettingsVm;
-                    CurrentPageTitle = "Settings";
+                    CurrentPageTitle = "System";
                     SelectedNavIndex = 6;
                     _ = SettingsVm.LoadAsync();
                     break;
@@ -117,6 +119,24 @@ namespace NOVA.RobloxFusion.ViewModels
                     SelectedNavIndex = 7;
                     break;
             }
+        }
+
+        /// <summary>
+        /// Opens the page in a separate top-level window (or focuses if already open).
+        /// State is shared via singleton ViewModels.
+        /// </summary>
+        [RelayCommand]
+        private void OpenWindow(string page)
+        {
+            if (string.IsNullOrWhiteSpace(page))
+                return;
+            _windowService.OpenOrFocus(page);
+        }
+
+        [RelayCommand]
+        private void CloseAllWindows()
+        {
+            _windowService.CloseAllSatellites();
         }
     }
 }
