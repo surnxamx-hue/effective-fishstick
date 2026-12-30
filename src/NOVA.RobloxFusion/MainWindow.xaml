@@ -1,9 +1,9 @@
 <Window x:Class="NOVA.RobloxFusion.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="NOVA · Control Center"
+        Title="NOVA Control Center"
         Height="800" Width="1280"
-        MinHeight="600" MinWidth="1000"
+        MinHeight="640" MinWidth="1100"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource BgBrush}"
         Foreground="{StaticResource TextBrush}">
@@ -14,108 +14,105 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+        <Border Grid.Column="0" Background="#070A12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Top" Margin="16,24,16,12">
-                    <TextBlock Text="NOVA" FontSize="26" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                    <TextBlock Text="Control Center" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,2,0,0"/>
-                    <TextBlock Text="Multi-window ready" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0" Opacity="0.85"/>
+                <StackPanel DockPanel.Dock="Top" Margin="18,22,18,8">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="36" Height="36" CornerRadius="8" Background="#0D2A4A" Margin="0,0,10,0">
+                            <TextBlock Text="N" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="NOVA" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}"/>
+                            <TextBlock Text="Control Center" FontSize="11" Foreground="{StaticResource PrimaryBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Background="#0C1524" CornerRadius="10" Padding="12,10" Margin="0,16,0,8"
+                            BorderBrush="#1A2F4A" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="▣" FontSize="14" Foreground="{StaticResource PrimaryBrush}"
+                                       VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <StackPanel>
+                                <TextBlock Text="Multi-window ready" FontSize="12" FontWeight="SemiBold"/>
+                                <TextBlock Text="Open tools in separate windows" FontSize="10"
+                                           Foreground="{StaticResource MutedBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
 
-                <StackPanel DockPanel.Dock="Top" Margin="0,8,0,0">
-                    <Grid Margin="4,2">
+                <StackPanel DockPanel.Dock="Top" Margin="8,4,8,0">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  Home" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="Dashboard"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="Dashboard"/>
+                        <Button Grid.Column="0" Content="  Home" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="Dashboard"/>
+                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="Dashboard"/>
                     </Grid>
-                    <Grid Margin="4,2">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  Profiles" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="Accounts"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="Accounts"/>
+                        <Button Grid.Column="0" Content="  Profiles" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="Accounts"/>
+                        <Button Grid.Column="1" Content="▢" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="Accounts"/>
                     </Grid>
-                    <Grid Margin="4,2">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  Groups" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="Groups"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="Groups"/>
+                        <Button Grid.Column="0" Content="  Groups" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="Groups"/>
+                        <Button Grid.Column="1" Content="▢" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="Groups"/>
                     </Grid>
-                    <Grid Margin="4,2">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  Runtime" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="Instances"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="Instances"/>
+                        <Button Grid.Column="0" Content="  Runtime" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="Instances"/>
+                        <Button Grid.Column="1" Content="▢" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="Instances"/>
                     </Grid>
-                    <Grid Margin="4,2">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  History" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="History"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="History"/>
+                        <Button Grid.Column="0" Content="  History" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="History"/>
+                        <Button Grid.Column="1" Content="▢" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="History"/>
                     </Grid>
-                    <Grid Margin="4,2">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  Vault" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="Backup"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="Backup"/>
+                        <Button Grid.Column="0" Content="  Vault" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="Backup"/>
+                        <Button Grid.Column="1" Content="▢" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="Backup"/>
                     </Grid>
-                    <Grid Margin="4,2">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  System" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="Settings"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="Settings"/>
+                        <Button Grid.Column="0" Content="  System" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="Settings"/>
+                        <Button Grid.Column="1" Content="▢" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="Settings"/>
                     </Grid>
-                    <Grid Margin="4,2">
+                    <Grid Margin="0,2">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <Button Grid.Column="0" Content="  About" Style="{StaticResource NavButton}"
-                                Command="{Binding NavigateCommand}" CommandParameter="About"/>
-                        <Button Grid.Column="1" Content="▢" ToolTip="Open in new window"
-                                Style="{StaticResource WindowOpenButton}"
-                                Command="{Binding OpenWindowCommand}" CommandParameter="About"/>
+                        <Button Grid.Column="0" Content="  About" Style="{StaticResource NavButton}" Command="{Binding NavigateCommand}" CommandParameter="About"/>
+                        <Button Grid.Column="1" Content="▢" Style="{StaticResource WindowOpenButton}" Command="{Binding OpenWindowCommand}" CommandParameter="About"/>
                     </Grid>
                 </StackPanel>
 
-                <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,16">
-                    <Button Content="Close all detached" Style="{StaticResource NovaButtonSecondary}"
-                            Command="{Binding CloseAllWindowsCommand}" FontSize="12" Padding="10,8"/>
+                <StackPanel DockPanel.Dock="Bottom" Margin="16,0,16,16">
+                    <Button Content="Close all detached" Style="{StaticResource NovaButtonSecondary}" Command="{Binding CloseAllWindowsCommand}" FontSize="11" Padding="10,7" Margin="0,0,0,10"/>
+                    <TextBlock Text="NOVA Control Center v1.0.0" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock Text="© 2025 NOVA Labs" FontSize="10" Foreground="{StaticResource MutedBrush}" Opacity="0.7"/>
                 </StackPanel>
 
                 <Border/>
@@ -124,22 +121,12 @@
 
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-
-            <Border Grid.Row="0" Background="{StaticResource PanelBrush}" Padding="24,16"
-                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
-                <TextBlock Text="{Binding CurrentPageTitle}" FontSize="22" FontWeight="SemiBold"
-                           VerticalAlignment="Center"/>
-            </Border>
-
-            <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" Margin="20"/>
-
-            <Border Grid.Row="2" Background="{StaticResource PanelBrush}" Padding="16,10"
-                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
-                <TextBlock Text="{Binding ToastText}" Foreground="{StaticResource PrimaryBrush}" FontSize="13"/>
+            <ContentControl Grid.Row="0" Content="{Binding CurrentViewModel}" Margin="0"/>
+            <Border Grid.Row="1" Background="#070A12" Padding="16,8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+                <TextBlock Text="{Binding ToastText}" Foreground="{StaticResource PrimaryBrush}" FontSize="12"/>
             </Border>
         </Grid>
     </Grid>
